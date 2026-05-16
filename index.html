@@ -711,7 +711,6 @@ footer {
   <header>
     <div class="logo">
       <div class="logo-mark">Loan<span>IQ</span></div>
-      <div class="logo-tag">AI Credit Engine v1.0</div>
     </div>
     <div class="header-meta">
       <div class="model-pill" id="api-status">Connecting…</div>
@@ -720,30 +719,8 @@ footer {
 
   <!-- ── HERO ── -->
   <div class="hero fade-in">
-    <div class="hero-eyebrow">XGBoost · SMOTE · ROC-AUC 0.9723</div>
     <h1>Intelligent<br/><em>Loan Decisions</em></h1>
-    <p>Submit an application to receive an instant approval decision powered by a production-grade XGBoost classifier trained on 45,000 real loan records.</p>
-  </div>
-
-  <!-- ── STATS STRIP ── -->
-  <div class="stats fade-in">
-    <div class="stat">
-      <div class="stat-val"><span>0.9723</span></div>
-      <div class="stat-label">ROC-AUC Score</div>
-    </div>
-    <div class="stat">
-      <div class="stat-val"><span>0.9246</span></div>
-      <div class="stat-label">PR-AUC Score</div>
-    </div>
-    <div class="stat">
-      <div class="stat-val">44<span>K</span></div>
-      <div class="stat-label">Training Records</div>
-    </div>
-    <div class="stat">
-      <div class="stat-val">25</div>
-      <div class="stat-label">Model Features</div>
-    </div>
-  </div>
+   </div>
 
   <!-- ── MAIN CONTENT GRID ── -->
   <div class="content-grid">
@@ -919,7 +896,7 @@ footer {
 
                 <div class="field">
                   <label for="credit_score">
-                    FICO Credit Score
+                   Credit Score
                     <span id="fico-display" style="color:var(--gold);margin-left:8px;"></span>
                   </label>
                   <div class="range-wrap">
@@ -930,7 +907,7 @@ footer {
                 </div>
 
                 <div class="field">
-                  <label>Prior Loan Defaults</label>
+                  <label>Prior Loans </label>
                   <div class="radio-group">
                     <div class="radio-btn">
                       <input type="radio" id="default-no" name="previous_loan_defaults_on_file" value="No" checked />
@@ -1003,39 +980,6 @@ footer {
           </div>
         </div>
       </div>
-
-      <!-- API Info Card -->
-      <div class="api-card">
-        <div class="section-label" style="margin-bottom:12px;">API Status</div>
-        <div class="endpoint-display">
-          <span class="endpoint-method">POST</span>
-          <span id="endpoint-url">localhost:8000/predict</span>
-        </div>
-        <div class="api-row">
-          <span class="api-key">Connection</span>
-          <span class="api-val" id="api-conn">Checking…</span>
-        </div>
-        <div class="api-row">
-          <span class="api-key">ROC-AUC</span>
-          <span class="api-val" id="api-roc">—</span>
-        </div>
-        <div class="api-row">
-          <span class="api-key">Features</span>
-          <span class="api-val" id="api-features">—</span>
-        </div>
-        <div class="api-row">
-          <span class="api-key">Uptime</span>
-          <span class="api-val" id="api-uptime">—</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <footer>
-    <div class="footer-text">LoanIQ Credit Engine · Phase 4 Production Deployment</div>
-    <div class="footer-text">XGBoost + SMOTE · Threshold=0.40 · Pydantic v2</div>
-  </footer>
 </div>
 
 <!-- Toast -->

@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LoanIQ — Loan Approval Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ── DESIGN SYSTEM ─────────────────────────────────────────────────────────
+   Aesthetic: Editorial financial — dark navy base, warm gold accents,
+   sharp monospaced data typography, confident negative space.
+   Feels like Bloomberg Terminal meets luxury banking portal.
+──────────────────────────────────────────────────────────────────────────── */
+:root {
+  --bg:          #0a0e1a;
+  --bg-card:     #0f1525;
+  --bg-input:    #151d30;
+  --bg-hover:    #1a2440;
+  --border:      #1e2d4a;
+  --border-focus:#c9a84c;
+  --gold:        #c9a84c;
+  --gold-light:  #e8c97a;
+  --gold-dim:    #7a6028;
+  --white:       #f0f4ff;
+  --muted:       #8894b0;
+  --green:       #22c55e;
+  --green-dim:   #14532d;
+  --red:         #ef4444;
+  --red-dim:     #7f1d1d;
+  --blue:        #3b82f6;
+  --radius:      6px;
+  --radius-lg:   12px;
+  --font-serif:  'DM Serif Display', serif;
+  --font-sans:   'Instrument Sans', sans-serif;
+  --font-mono:   'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND TEXTURE ─────────────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -20%, rgba(201,168,76,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(59,130,246,0.04) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── LAYOUT ─────────────────────────────────────────────────────────────── */
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ── HEADER ─────────────────────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 0 40px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 56px;
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.logo-mark {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+.logo-mark span { color: var(--gold); }
+.logo-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.model-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+.model-pill::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── HERO ────────────────────────────────────────────────────────────────── */
+.hero {
+  margin-bottom: 56px;
+  max-width: 620px;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 5vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero p {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+/* ── STATS STRIP ─────────────────────────────────────────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+.stat {
+  background: var(--bg-card);
+  padding: 20px 24px;
+  transition: background 0.2s;
+}
+.stat:hover { background: var(--bg-hover); }
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.stat-val span { color: var(--gold); }
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ── TWO-COL LAYOUT ─────────────────────────────────────────────────────── */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ── FORM CARD ───────────────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.card-step {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.card-body { padding: 28px; }
+
+/* ── SECTION LABEL ───────────────────────────────────────────────────────── */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section + .section { margin-top: 28px; }
+
+/* ── FIELD GRID ─────────────────────────────────────────────────────────── */
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.field-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.field-full { grid-column: 1 / -1; }
+
+/* ── FORM FIELDS ─────────────────────────────────────────────────────────── */
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+input, select {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 10px 14px;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px rgba(201,168,76,0.12);
+}
+
+input.error, select.error {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px rgba(239,68,68,0.12);
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238894b0' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+select option { background: var(--bg-card); }
+
+.field-hint {
+  font-size: 10px;
+  color: var(--gold-dim);
+  margin-top: 2px;
+}
+.field-error {
+  font-size: 10px;
+  color: var(--red);
+  margin-top: 2px;
+  display: none;
+}
+.field-error.visible { display: block; }
+
+/* ── RANGE SLIDER ────────────────────────────────────────────────────────── */
+.range-wrap { position: relative; }
+.range-display {
+  position: absolute;
+  right: 0; top: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gold);
+}
+input[type="range"] {
+  padding: 4px 0;
+  cursor: pointer;
+  accent-color: var(--gold);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+input[type="range"]:focus { border: none; box-shadow: none; }
+
+/* ── RADIO GROUP ─────────────────────────────────────────────────────────── */
+.radio-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.radio-btn {
+  flex: 1;
+  min-width: 80px;
+}
+.radio-btn input[type="radio"] { display: none; }
+.radio-btn label {
+  display: block;
+  text-align: center;
+  padding: 8px 6px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.radio-btn input:checked + label {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201,168,76,0.08);
+}
+.radio-btn label:hover { border-color: var(--gold-dim); color: var(--white); }
+
+/* ── SUBMIT BUTTON ───────────────────────────────────────────────────────── */
+.btn-submit {
+  width: 100%;
+  padding: 14px 28px;
+  margin-top: 28px;
+  background: var(--gold);
+  color: #0a0e1a;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.btn-submit:hover { background: var(--gold-light); }
+.btn-submit:active { transform: scale(0.99); }
+.btn-submit:disabled {
+  background: var(--border);
+  color: var(--muted);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(10,14,26,0.3);
+  border-top-color: #0a0e1a;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── RESULT PANEL ────────────────────────────────────────────────────────── */
+.result-panel {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── DECISION CARD ───────────────────────────────────────────────────────── */
+.decision-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.decision-banner {
+  padding: 32px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.decision-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: brightness(0.85);
+  z-index: 0;
+}
+
+.decision-banner.approved {
+  background: radial-gradient(ellipse at center, rgba(34,197,94,0.15) 0%, transparent 70%),
+              var(--bg-card);
+  border-bottom: 1px solid rgba(34,197,94,0.2);
+}
+.decision-banner.rejected {
+  background: radial-gradient(ellipse at center, rgba(239,68,68,0.15) 0%, transparent 70%),
+              var(--bg-card);
+  border-bottom: 1px solid rgba(239,68,68,0.2);
+}
+.decision-banner.idle {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+
+.decision-banner > * { position: relative; z-index: 1; }
+
+.decision-icon {
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: 12px;
+  animation: iconPop 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+@keyframes iconPop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.decision-label {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+.decision-label.approved { color: var(--green); }
+.decision-label.rejected { color: var(--red); }
+.decision-label.idle     { color: var(--muted); }
+
+.decision-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* ── PROBABILITY GAUGE ───────────────────────────────────────────────────── */
+.gauge-section {
+  padding: 20px 24px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+.gauge-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+.gauge-label span {
+  color: var(--white);
+  font-size: 13px;
+}
+.gauge-track {
+  height: 6px;
+  background: var(--bg-input);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.gauge-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1), background 0.4s;
+  width: 0%;
+}
+
+/* ── METRICS GRID ────────────────────────────────────────────────────────── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+}
+.metric {
+  background: var(--bg-card);
+  padding: 14px 20px;
+}
+.metric-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
+}
+.metric-val {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+/* ── RISK BAND BADGE ─────────────────────────────────────────────────────── */
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+.risk-badge.very-low  { color: #4ade80; border-color: #4ade80; background: rgba(74,222,128,0.08); }
+.risk-badge.low       { color: #86efac; border-color: #86efac; background: rgba(134,239,172,0.08); }
+.risk-badge.moderate  { color: #fbbf24; border-color: #fbbf24; background: rgba(251,191,36,0.08); }
+.risk-badge.high      { color: #f87171; border-color: #f87171; background: rgba(248,113,113,0.08); }
+.risk-badge.very-high { color: #ef4444; border-color: #ef4444; background: rgba(239,68,68,0.12); }
+
+/* ── API INFO CARD ───────────────────────────────────────────────────────── */
+.api-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+}
+.api-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.api-row:last-child { border-bottom: none; }
+.api-key {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.api-val {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--white);
+}
+.api-val.ok { color: var(--green); }
+.api-val.err { color: var(--red); }
+
+/* ── API ENDPOINT DISPLAY ────────────────────────────────────────────────── */
+.endpoint-display {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.endpoint-method {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* ── ERROR TOAST ─────────────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--red-dim);
+  border: 1px solid var(--red);
+  color: var(--white);
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  max-width: 360px;
+  z-index: 1000;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ── IDLE PLACEHOLDER ────────────────────────────────────────────────────── */
+.idle-art {
+  padding: 40px 28px;
+  text-align: center;
+  background: var(--bg-card);
+}
+.idle-art-glyph {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--border);
+  line-height: 1.4;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.idle-art p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── FOOTER ──────────────────────────────────────────────────────────────── */
+footer {
+  margin-top: 80px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .content-grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .result-panel { position: static; }
+}
+@media (max-width: 600px) {
+  .stats { grid-template-columns: 1fr; }
+  .field-grid { grid-template-columns: 1fr; }
+  .field-grid.cols-3 { grid-template-columns: 1fr 1fr; }
+  header { flex-direction: column; gap: 16px; text-align: center; }
+  .header-meta { justify-content: center; }
+}
+
+/* ── ANIMATIONS ──────────────────────────────────────────────────────────── */
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+  opacity: 0;
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.4,0,0.2,1) forwards;
+  opacity: 0;
+  transform: translateY(12px);
+}
+@keyframes slideUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="logo">
+      <div class="logo-mark">Loan<span>IQ</span></div>
+      <div class="logo-tag">AI Credit Engine v1.0</div>
+    </div>
+    <div class="header-meta">
+      <div class="model-pill" id="api-status">Connecting…</div>
+    </div>
+  </header>
+
+  <!-- ── HERO ── -->
+  <div class="hero fade-in">
+    <div class="hero-eyebrow">XGBoost · SMOTE · ROC-AUC 0.9723</div>
+    <h1>Intelligent<br/><em>Loan Decisions</em></h1>
+    <p>Submit an application to receive an instant approval decision powered by a production-grade XGBoost classifier trained on 45,000 real loan records.</p>
+  </div>
+
+  <!-- ── STATS STRIP ── -->
+  <div class="stats fade-in">
+    <div class="stat">
+      <div class="stat-val"><span>0.9723</span></div>
+      <div class="stat-label">ROC-AUC Score</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val"><span>0.9246</span></div>
+      <div class="stat-label">PR-AUC Score</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">44<span>K</span></div>
+      <div class="stat-label">Training Records</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">25</div>
+      <div class="stat-label">Model Features</div>
+    </div>
+  </div>
+
+  <!-- ── MAIN CONTENT GRID ── -->
+  <div class="content-grid">
+
+    <!-- ── LEFT: FORM ── -->
+    <div>
+      <div class="card slide-up">
+        <div class="card-header">
+          <div class="card-title">Application Form</div>
+          <div class="card-step">All fields required</div>
+        </div>
+        <div class="card-body">
+          <form id="loan-form" novalidate>
+
+            <!-- SECTION 1: Personal -->
+            <div class="section">
+              <div class="section-label">01 — Personal Information</div>
+              <div class="field-grid cols-3">
+
+                <div class="field">
+                  <label for="person_age">Age</label>
+                  <input type="number" id="person_age" name="person_age"
+                    placeholder="32" min="18" max="80" required />
+                  <div class="field-hint">18–80 years</div>
+                  <div class="field-error" id="err-person_age"></div>
+                </div>
+
+                <div class="field">
+                  <label>Gender</label>
+                  <div class="radio-group">
+                    <div class="radio-btn">
+                      <input type="radio" id="gender-male" name="person_gender" value="male" checked />
+                      <label for="gender-male">Male</label>
+                    </div>
+                    <div class="radio-btn">
+                      <input type="radio" id="gender-female" name="person_gender" value="female" />
+                      <label for="gender-female">Female</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="person_education">Education</label>
+                  <select id="person_education" name="person_education" required>
+                    <option value="">Select…</option>
+                    <option value="High School">High School</option>
+                    <option value="Associate">Associate</option>
+                    <option value="Bachelor" selected>Bachelor</option>
+                    <option value="Master">Master</option>
+                    <option value="Doctorate">Doctorate</option>
+                  </select>
+                  <div class="field-error" id="err-person_education"></div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- SECTION 2: Employment & Income -->
+            <div class="section">
+              <div class="section-label">02 — Employment & Income</div>
+              <div class="field-grid">
+
+                <div class="field">
+                  <label for="person_income">Annual Income (USD)</label>
+                  <input type="number" id="person_income" name="person_income"
+                    placeholder="75000" min="1" max="1000000" required />
+                  <div class="field-hint">Gross annual income</div>
+                  <div class="field-error" id="err-person_income"></div>
+                </div>
+
+                <div class="field">
+                  <label for="person_emp_exp">Employment Experience (yrs)</label>
+                  <input type="number" id="person_emp_exp" name="person_emp_exp"
+                    placeholder="8" min="0" max="60" required />
+                  <div class="field-hint">0–60 years</div>
+                  <div class="field-error" id="err-person_emp_exp"></div>
+                </div>
+
+                <div class="field">
+                  <label for="person_home_ownership">Home Ownership</label>
+                  <select id="person_home_ownership" name="person_home_ownership" required>
+                    <option value="">Select…</option>
+                    <option value="RENT">Rent</option>
+                    <option value="MORTGAGE">Mortgage</option>
+                    <option value="OWN">Own</option>
+                    <option value="OTHER">Other</option>
+                  </select>
+                  <div class="field-error" id="err-person_home_ownership"></div>
+                </div>
+
+                <div class="field">
+                  <label for="cb_person_cred_hist_length">Credit History Length (yrs)</label>
+                  <input type="number" id="cb_person_cred_hist_length"
+                    name="cb_person_cred_hist_length"
+                    placeholder="6" min="0" max="50" required />
+                  <div class="field-hint">Years on credit bureau file</div>
+                  <div class="field-error" id="err-cb_person_cred_hist_length"></div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- SECTION 3: Loan Details -->
+            <div class="section">
+              <div class="section-label">03 — Loan Details</div>
+              <div class="field-grid">
+
+                <div class="field">
+                  <label for="loan_amnt">Loan Amount (USD)</label>
+                  <input type="number" id="loan_amnt" name="loan_amnt"
+                    placeholder="10000" min="1" max="100000" required />
+                  <div class="field-hint">Requested amount</div>
+                  <div class="field-error" id="err-loan_amnt"></div>
+                </div>
+
+                <div class="field">
+                  <label for="loan_int_rate">Interest Rate (%)</label>
+                  <input type="number" id="loan_int_rate" name="loan_int_rate"
+                    placeholder="10.5" min="1" max="35" step="0.1" required />
+                  <div class="field-hint">Annual rate 1%–35%</div>
+                  <div class="field-error" id="err-loan_int_rate"></div>
+                </div>
+
+                <div class="field field-full">
+                  <label for="loan_percent_income">
+                    Loan as % of Income
+                    <span id="lpi-display" style="color:var(--gold);margin-left:8px;"></span>
+                  </label>
+                  <div class="range-wrap">
+                    <input type="range" id="loan_percent_income" name="loan_percent_income"
+                      min="0.01" max="0.99" step="0.01" value="0.13" />
+                  </div>
+                  <div class="field-hint">Loan-to-income ratio — lower is safer</div>
+                </div>
+
+                <div class="field field-full">
+                  <label>Loan Intent</label>
+                  <div class="radio-group">
+                    <div class="radio-btn">
+                      <input type="radio" id="intent-personal" name="loan_intent" value="PERSONAL" checked />
+                      <label for="intent-personal">Personal</label>
+                    </div>
+                    <div class="radio-btn">
+                      <input type="radio" id="intent-education" name="loan_intent" value="EDUCATION" />
+                      <label for="intent-education">Education</label>
+                    </div>
+                    <div class="radio-btn">
+                      <input type="radio" id="intent-medical" name="loan_intent" value="MEDICAL" />
+                      <label for="intent-medical">Medical</label>
+                    </div>
+                    <div class="radio-btn">
+                      <input type="radio" id="intent-venture" name="loan_intent" value="VENTURE" />
+                      <label for="intent-venture">Venture</label>
+                    </div>
+                    <div class="radio-btn">
+                      <input type="radio" id="intent-home" name="loan_intent" value="HOMEIMPROVEMENT" />
+                      <label for="intent-home">Home Impr.</label>
+                    </div>
+                    <div class="radio-btn">
+                      <input type="radio" id="intent-debt" name="loan_intent" value="DEBTCONSOLIDATION" />
+                      <label for="intent-debt">Debt Consol.</label>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- SECTION 4: Credit Profile -->
+            <div class="section">
+              <div class="section-label">04 — Credit Profile</div>
+              <div class="field-grid">
+
+                <div class="field">
+                  <label for="credit_score">
+                    FICO Credit Score
+                    <span id="fico-display" style="color:var(--gold);margin-left:8px;"></span>
+                  </label>
+                  <div class="range-wrap">
+                    <input type="range" id="credit_score" name="credit_score"
+                      min="300" max="850" step="1" value="700" />
+                  </div>
+                  <div class="field-hint" id="fico-hint">Good credit range</div>
+                </div>
+
+                <div class="field">
+                  <label>Prior Loan Defaults</label>
+                  <div class="radio-group">
+                    <div class="radio-btn">
+                      <input type="radio" id="default-no" name="previous_loan_defaults_on_file" value="No" checked />
+                      <label for="default-no">No</label>
+                    </div>
+                    <div class="radio-btn">
+                      <input type="radio" id="default-yes" name="previous_loan_defaults_on_file" value="Yes" />
+                      <label for="default-yes">Yes</label>
+                    </div>
+                  </div>
+                  <div class="field-hint">Defaults on credit file</div>
+                </div>
+
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submit-btn">
+              <div class="spinner" id="spinner"></div>
+              <span id="btn-text">Analyse Application</span>
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RIGHT: RESULTS ── -->
+    <div class="result-panel">
+
+      <!-- Decision Card -->
+      <div class="card decision-card" id="decision-card">
+        <div class="decision-banner idle" id="decision-banner">
+          <div class="idle-art">
+            <div class="idle-art-glyph">
+              ▓░░░░░░░░░░░░░░░░░░░<br/>
+              ░▓░░░░░░░░░░░░░░░░░░<br/>
+              ░░▓░░░░░░░░░░░░░░░░░<br/>
+              ░░░░▓▓▓▓▓▓▓▓▓▓▓░░░░
+            </div>
+            <p>Decision will appear<br/>after submission</p>
+          </div>
+        </div>
+
+        <div class="gauge-section" id="gauge-section" style="display:none">
+          <div class="gauge-label">
+            Default Probability
+            <span id="gauge-pct">—</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill" id="gauge-fill"></div>
+          </div>
+        </div>
+
+        <div class="metrics-grid" id="metrics-grid" style="display:none">
+          <div class="metric">
+            <div class="metric-label">Risk Band</div>
+            <div class="metric-val" id="met-risk">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Latency</div>
+            <div class="metric-val" id="met-latency">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Threshold</div>
+            <div class="metric-val" id="met-threshold">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Model</div>
+            <div class="metric-val" id="met-model">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Info Card -->
+      <div class="api-card">
+        <div class="section-label" style="margin-bottom:12px;">API Status</div>
+        <div class="endpoint-display">
+          <span class="endpoint-method">POST</span>
+          <span id="endpoint-url">localhost:8000/predict</span>
+        </div>
+        <div class="api-row">
+          <span class="api-key">Connection</span>
+          <span class="api-val" id="api-conn">Checking…</span>
+        </div>
+        <div class="api-row">
+          <span class="api-key">ROC-AUC</span>
+          <span class="api-val" id="api-roc">—</span>
+        </div>
+        <div class="api-row">
+          <span class="api-key">Features</span>
+          <span class="api-val" id="api-features">—</span>
+        </div>
+        <div class="api-row">
+          <span class="api-key">Uptime</span>
+          <span class="api-val" id="api-uptime">—</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-text">LoanIQ Credit Engine · Phase 4 Production Deployment</div>
+    <div class="footer-text">XGBoost + SMOTE · Threshold=0.40 · Pydantic v2</div>
+  </footer>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   LoanIQ Frontend — Production JS
+   Architecture:
+     - Talks to FastAPI backend at API_BASE
+     - Live validation on all fields before submission
+     - Smooth animated result rendering
+     - API health check on load
+═══════════════════════════════════════════════════════════════════════════ */
+
+const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:8000' : window.location.origin;
+
+// ── RANGE SLIDER LIVE DISPLAY ───────────────────────────────────────────────
+const lpiSlider   = document.getElementById('loan_percent_income');
+const lpiDisplay  = document.getElementById('lpi-display');
+const ficoSlider  = document.getElementById('credit_score');
+const ficoDisplay = document.getElementById('fico-display');
+const ficoHint    = document.getElementById('fico-hint');
+
+function updateLPI() {
+  const v = parseFloat(lpiSlider.value);
+  lpiDisplay.textContent = `${(v * 100).toFixed(0)}%`;
+  lpiSlider.style.setProperty('--pct', `${v * 100}%`);
+}
+
+const FICO_TIERS = [
+  [300, 580, 'Very Poor — high-risk range',      '#ef4444'],
+  [580, 669, 'Fair — subprime lending',           '#f97316'],
+  [669, 739, 'Good — standard approval',          '#eab308'],
+  [739, 799, 'Very Good — preferred borrower',    '#22c55e'],
+  [799, 851, 'Exceptional — best rates available','#4ade80'],
+];
+
+function updateFICO() {
+  const v = parseInt(ficoSlider.value);
+  ficoDisplay.textContent = v;
+  const tier = FICO_TIERS.find(([lo,hi]) => v >= lo && v < hi) || FICO_TIERS[4];
+  ficoHint.textContent = tier[2];
+  ficoHint.style.color = tier[3];
+}
+
+lpiSlider.addEventListener('input', updateLPI);
+ficoSlider.addEventListener('input', updateFICO);
+updateLPI();
+updateFICO();
+
+// ── FORM VALIDATION ──────────────────────────────────────────────────────────
+const VALIDATORS = {
+  person_age:                 v => v >= 18 && v <= 80   ? null : 'Age must be between 18 and 80',
+  person_income:              v => v > 0 && v <= 1000000? null : 'Income must be positive (max $1,000,000)',
+  person_emp_exp:             v => v >= 0 && v <= 60    ? null : 'Experience must be 0–60 years',
+  loan_amnt:                  v => v > 0 && v <= 100000 ? null : 'Loan amount must be $1–$100,000',
+  loan_int_rate:              v => v >= 1 && v <= 35    ? null : 'Interest rate must be 1%–35%',
+  cb_person_cred_hist_length: v => v >= 0 && v <= 50    ? null : 'History must be 0–50 years',
+  person_education:           v => v !== ''              ? null : 'Please select education level',
+  person_home_ownership:      v => v !== ''              ? null : 'Please select home ownership',
+};
+
+function validateField(name, value) {
+  const validator = VALIDATORS[name];
+  if (!validator) return null;
+  const numVal = parseFloat(value);
+  return validator(isNaN(numVal) ? value : numVal);
+}
+
+function showFieldError(name, msg) {
+  const errEl = document.getElementById(`err-${name}`);
+  const inputEl = document.getElementById(name);
+  if (errEl) { errEl.textContent = msg || ''; errEl.classList.toggle('visible', !!msg); }
+  if (inputEl) { inputEl.classList.toggle('error', !!msg); }
+}
+
+document.querySelectorAll('input[type="number"], select').forEach(el => {
+  el.addEventListener('blur', () => {
+    const err = validateField(el.name, el.value);
+    showFieldError(el.name, err);
+  });
+  el.addEventListener('input', () => {
+    if (el.classList.contains('error')) {
+      const err = validateField(el.name, el.value);
+      showFieldError(el.name, err);
+    }
+  });
+});
+
+// ── FORM DATA COLLECTION ──────────────────────────────────────────────────────
+function collectFormData() {
+  const fd = new FormData(document.getElementById('loan-form'));
+  const data = {};
+  let valid = true;
+
+  // Collect all named fields
+  for (const [name, value] of fd.entries()) {
+    const err = validateField(name, value);
+    if (err) { showFieldError(name, err); valid = false; }
+    else { showFieldError(name, null); }
+
+    // Type coercion
+    const numFields = ['person_age','person_income','person_emp_exp','loan_amnt',
+                       'loan_int_rate','loan_percent_income','cb_person_cred_hist_length',
+                       'credit_score'];
+    data[name] = numFields.includes(name) ? parseFloat(value) : value;
+  }
+
+  return valid ? data : null;
+}
+
+// ── TOAST NOTIFICATION ────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg, duration = 5000) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), duration);
+}
+
+// ── DECISION RENDER ──────────────────────────────────────────────────────────
+const RISK_CLASS_MAP = {
+  'Very Low Risk':  'very-low',
+  'Low Risk':       'low',
+  'Moderate Risk':  'moderate',
+  'High Risk':      'high',
+  'Very High Risk': 'very-high',
+};
+
+function renderDecision(result) {
+  const banner      = document.getElementById('decision-banner');
+  const gaugeSec    = document.getElementById('gauge-section');
+  const metricsSec  = document.getElementById('metrics-grid');
+  const gaugeFill   = document.getElementById('gauge-fill');
+  const gaugePct    = document.getElementById('gauge-pct');
+  const metRisk     = document.getElementById('met-risk');
+  const metLatency  = document.getElementById('met-latency');
+  const metThresh   = document.getElementById('met-threshold');
+  const metModel    = document.getElementById('met-model');
+
+  const isApproved  = result.decision === 'APPROVED';
+  const prob        = result.probability;
+  const pct         = Math.round(prob * 100);
+
+  // Banner
+  banner.innerHTML = `
+    <div class="decision-icon">${isApproved ? '✓' : '✗'}</div>
+    <div class="decision-label ${isApproved ? 'approved' : 'rejected'}">
+      ${result.decision}
+    </div>
+    <div class="decision-sub">
+      P(Default) = ${prob.toFixed(4)} · Threshold = ${result.threshold_used}
+    </div>
+  `;
+  banner.className = `decision-banner ${isApproved ? 'approved' : 'rejected'}`;
+
+  // Gauge
+  gaugeSec.style.display = 'block';
+  gaugePct.textContent = `${pct}%`;
+  setTimeout(() => {
+    gaugeFill.style.width = `${pct}%`;
+    gaugeFill.style.background = pct < 30
+      ? 'var(--green)'
+      : pct < 50 ? '#eab308' : 'var(--red)';
+  }, 100);
+
+  // Metrics
+  metricsSec.style.display = 'grid';
+  const riskClass = RISK_CLASS_MAP[result.risk_band] || 'moderate';
+  metRisk.innerHTML    = `<span class="risk-badge ${riskClass}">${result.risk_band}</span>`;
+  metLatency.textContent = `${result.latency_ms} ms`;
+  metThresh.textContent  = result.threshold_used;
+  metModel.textContent   = result.model_version.split('_')[0];
+}
+
+// ── SUBMIT HANDLER ────────────────────────────────────────────────────────────
+const form       = document.getElementById('loan-form');
+const submitBtn  = document.getElementById('submit-btn');
+const spinner    = document.getElementById('spinner');
+const btnText    = document.getElementById('btn-text');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const payload = collectFormData();
+  if (!payload) {
+    showToast('Please fix the validation errors before submitting.');
+    return;
+  }
+
+  // Loading state
+  submitBtn.disabled  = true;
+  spinner.style.display  = 'block';
+  btnText.textContent = 'Analysing…';
+
+  try {
+    const res = await fetch(`${API_BASE}/predict`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      if (res.status === 422 && errData.detail) {
+        const msgs = errData.detail.map(e => `${e.field}: ${e.message}`).join(' | ');
+        showToast(`Validation error: ${msgs}`);
+      } else {
+        showToast(`Server error ${res.status}: ${errData.detail || 'Unknown error'}`);
+      }
+      return;
+    }
+
+    const result = await res.json();
+    renderDecision(result);
+
+  } catch (err) {
+    showToast(`Could not reach API at ${API_BASE}. Is the FastAPI server running?\n\nuvicorn main:app --port 8000`);
+    console.error('Fetch error:', err);
+  } finally {
+    submitBtn.disabled  = false;
+    spinner.style.display = 'none';
+    btnText.textContent = 'Analyse Application';
+  }
+});
+
+// ── API HEALTH CHECK ON LOAD ──────────────────────────────────────────────────
+async function checkApiHealth() {
+  const statusPill = document.getElementById('api-status');
+  const apiConn    = document.getElementById('api-conn');
+  const apiRoc     = document.getElementById('api-roc');
+  const apiFeatures= document.getElementById('api-features');
+  const apiUptime  = document.getElementById('api-uptime');
+  const endpointEl = document.getElementById('endpoint-url');
+
+  endpointEl.textContent = `${API_BASE.replace('http://','')}/predict`;
+
+  try {
+    const res = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(4000) });
+    if (res.ok) {
+      const data = await res.json();
+      statusPill.textContent = 'Model Live';
+      statusPill.style.setProperty('--dot', 'var(--green)');
+
+      apiConn.textContent     = 'Connected';
+      apiConn.className       = 'api-val ok';
+      apiRoc.textContent      = data.roc_auc?.toFixed(4) ?? '—';
+      apiFeatures.textContent = `${data.features} columns`;
+      apiUptime.textContent   = `${Math.round(data.uptime_s)}s`;
+    } else {
+      throw new Error(`HTTP ${res.status}`);
+    }
+  } catch {
+    statusPill.textContent  = 'API Offline';
+    apiConn.textContent     = 'Disconnected';
+    apiConn.className       = 'api-val err';
+  }
+}
+
+checkApiHealth();
+// Re-check every 30s
+setInterval(checkApiHealth, 30000);
+</script>
+</body>
+</html>

@@ -66,9 +66,9 @@ body::before {
 .shell {
   position: relative;
   z-index: 1;
-  max-width: 1100px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 24px 80px;
+  padding: 0 40px 80px;
 }
 
 /* ── HEADER ─────────────────────────────────────────────────────────────── */
@@ -139,14 +139,6 @@ header {
   margin-bottom: 56px;
   max-width: 620px;
 }
-.hero-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--gold);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
 .hero h1 {
   font-family: var(--font-serif);
   font-size: clamp(36px, 5vw, 52px);
@@ -159,49 +151,13 @@ header {
   font-style: italic;
   color: var(--gold);
 }
-.hero p {
-  font-size: 15px;
-  color: var(--muted);
-  max-width: 480px;
-  line-height: 1.7;
-}
 
-/* ── STATS STRIP ─────────────────────────────────────────────────────────── */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  margin-bottom: 48px;
-}
-.stat {
-  background: var(--bg-card);
-  padding: 20px 24px;
-  transition: background 0.2s;
-}
-.stat:hover { background: var(--bg-hover); }
-.stat-val {
-  font-family: var(--font-mono);
-  font-size: 22px;
-  font-weight: 500;
-  color: var(--white);
-  margin-bottom: 4px;
-}
-.stat-val span { color: var(--gold); }
-.stat-label {
-  font-size: 11px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
+/* stats removed */
 
 /* ── TWO-COL LAYOUT ─────────────────────────────────────────────────────── */
 .content-grid {
   display: grid;
-  grid-template-columns: 1fr 380px;
+  grid-template-columns: 1fr 340px;
   gap: 28px;
   align-items: start;
 }
@@ -234,7 +190,7 @@ header {
   color: var(--muted);
 }
 
-.card-body { padding: 28px; }
+.card-body { padding: 36px; }
 
 /* ── SECTION LABEL ───────────────────────────────────────────────────────── */
 .section-label {
@@ -248,13 +204,13 @@ header {
   border-bottom: 1px solid var(--border);
 }
 
-.section + .section { margin-top: 28px; }
+.section + .section { margin-top: 36px; }
 
 /* ── FIELD GRID ─────────────────────────────────────────────────────────── */
 .field-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 18px;
 }
 .field-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 .field-full { grid-column: 1 / -1; }
@@ -277,7 +233,7 @@ input, select {
   color: var(--white);
   font-family: var(--font-mono);
   font-size: 13px;
-  padding: 10px 14px;
+  padding: 13px 16px;
   width: 100%;
   transition: border-color 0.2s, box-shadow 0.2s;
   -webkit-appearance: none;
@@ -430,7 +386,7 @@ input[type="range"]:focus { border: none; box-shadow: none; }
 }
 
 .decision-banner {
-  padding: 32px 28px;
+  padding: 40px 28px;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -483,73 +439,8 @@ input[type="range"]:focus { border: none; box-shadow: none; }
 .decision-label.rejected { color: var(--red); }
 .decision-label.idle     { color: var(--muted); }
 
-.decision-sub {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 1px;
-}
-
 /* ── PROBABILITY GAUGE ───────────────────────────────────────────────────── */
-.gauge-section {
-  padding: 20px 24px;
-  background: var(--bg-card);
-  border-bottom: 1px solid var(--border);
-}
-.gauge-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 10px;
-  display: flex;
-  justify-content: space-between;
-}
-.gauge-label span {
-  color: var(--white);
-  font-size: 13px;
-}
-.gauge-track {
-  height: 6px;
-  background: var(--bg-input);
-  border-radius: 3px;
-  overflow: hidden;
-}
-.gauge-fill {
-  height: 100%;
-  border-radius: 3px;
-  transition: width 0.8s cubic-bezier(0.4,0,0.2,1), background 0.4s;
-  width: 0%;
-}
 
-/* ── METRICS GRID ────────────────────────────────────────────────────────── */
-.metrics-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--border);
-}
-.metric {
-  background: var(--bg-card);
-  padding: 14px 20px;
-}
-.metric-label {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  margin-bottom: 4px;
-}
-.metric-val {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--white);
-}
-
-/* ── RISK BAND BADGE ─────────────────────────────────────────────────────── */
 .risk-badge {
   display: inline-flex;
   align-items: center;
@@ -567,53 +458,8 @@ input[type="range"]:focus { border: none; box-shadow: none; }
 .risk-badge.very-high { color: #ef4444; border-color: #ef4444; background: rgba(239,68,68,0.12); }
 
 /* ── API INFO CARD ───────────────────────────────────────────────────────── */
-.api-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 20px 24px;
-}
-.api-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--border);
-}
-.api-row:last-child { border-bottom: none; }
-.api-key {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-.api-val {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--white);
-}
-.api-val.ok { color: var(--green); }
-.api-val.err { color: var(--red); }
 
 /* ── API ENDPOINT DISPLAY ────────────────────────────────────────────────── */
-.endpoint-display {
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 10px 14px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-.endpoint-method {
-  color: var(--gold);
-  font-weight: 500;
-}
 
 /* ── ERROR TOAST ─────────────────────────────────────────────────────────── */
 .toast {
@@ -637,7 +483,7 @@ input[type="range"]:focus { border: none; box-shadow: none; }
 
 /* ── IDLE PLACEHOLDER ────────────────────────────────────────────────────── */
 .idle-art {
-  padding: 40px 28px;
+  padding: 60px 28px;
   text-align: center;
   background: var(--bg-card);
 }
@@ -655,29 +501,57 @@ input[type="range"]:focus { border: none; box-shadow: none; }
 }
 
 /* ── FOOTER ──────────────────────────────────────────────────────────────── */
-footer {
-  margin-top: 80px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+
+/* ── METRICS GRID ── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
 }
-.footer-text {
+.metric {
+  background: var(--bg-card);
+  padding: 16px 20px;
+}
+.metric-label {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9px;
   color: var(--muted);
-  letter-spacing: 1px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
 }
+.metric-val {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+/* ── RISK BADGE ── */
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+.risk-badge.very-low  { color: #4ade80; border-color: #4ade80; background: rgba(74,222,128,0.08); }
+.risk-badge.low       { color: #86efac; border-color: #86efac; background: rgba(134,239,172,0.08); }
+.risk-badge.moderate  { color: #fbbf24; border-color: #fbbf24; background: rgba(251,191,36,0.08); }
+.risk-badge.high      { color: #f87171; border-color: #f87171; background: rgba(248,113,113,0.08); }
+.risk-badge.very-high { color: #ef4444; border-color: #ef4444; background: rgba(239,68,68,0.12); }
 
 /* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
 @media (max-width: 900px) {
   .content-grid { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr 1fr; }
+  
   .result-panel { position: static; }
 }
 @media (max-width: 600px) {
-  .stats { grid-template-columns: 1fr; }
+  
   .field-grid { grid-template-columns: 1fr; }
   .field-grid.cols-3 { grid-template-columns: 1fr 1fr; }
   header { flex-direction: column; gap: 16px; text-align: center; }
@@ -711,6 +585,7 @@ footer {
   <header>
     <div class="logo">
       <div class="logo-mark">Loan<span>IQ</span></div>
+      <div class="logo-tag">AI Credit Engine v1.0</div>
     </div>
     <div class="header-meta">
       <div class="model-pill" id="api-status">Connecting…</div>
@@ -720,8 +595,7 @@ footer {
   <!-- ── HERO ── -->
   <div class="hero fade-in">
     <h1>Intelligent<br/><em>Loan Decisions</em></h1>
-   </div>
-
+  </div>
   <!-- ── MAIN CONTENT GRID ── -->
   <div class="content-grid">
 
@@ -882,9 +756,6 @@ footer {
                     <div class="radio-btn">
                       <input type="radio" id="intent-debt" name="loan_intent" value="DEBTCONSOLIDATION" />
                       <label for="intent-debt">Debt Consol.</label>
-                    </div>
-                  </div>
-                </div>
 
               </div>
             </div>
@@ -896,7 +767,7 @@ footer {
 
                 <div class="field">
                   <label for="credit_score">
-                   Credit Score
+                    FICO Credit Score
                     <span id="fico-display" style="color:var(--gold);margin-left:8px;"></span>
                   </label>
                   <div class="range-wrap">
@@ -907,7 +778,7 @@ footer {
                 </div>
 
                 <div class="field">
-                  <label>Prior Loans </label>
+                  <label>Prior Loan Defaults</label>
                   <div class="radio-group">
                     <div class="radio-btn">
                       <input type="radio" id="default-no" name="previous_loan_defaults_on_file" value="No" checked />
@@ -951,35 +822,20 @@ footer {
           </div>
         </div>
 
-        <div class="gauge-section" id="gauge-section" style="display:none">
-          <div class="gauge-label">
-            Default Probability
-            <span id="gauge-pct">—</span>
-          </div>
-          <div class="gauge-track">
-            <div class="gauge-fill" id="gauge-fill"></div>
-          </div>
-        </div>
-
         <div class="metrics-grid" id="metrics-grid" style="display:none">
           <div class="metric">
-            <div class="metric-label">Risk Band</div>
+            <div class="metric-label">Risk Level</div>
             <div class="metric-val" id="met-risk">—</div>
           </div>
           <div class="metric">
             <div class="metric-label">Latency</div>
             <div class="metric-val" id="met-latency">—</div>
           </div>
-          <div class="metric">
-            <div class="metric-label">Threshold</div>
-            <div class="metric-val" id="met-threshold">—</div>
-          </div>
-          <div class="metric">
-            <div class="metric-label">Model</div>
-            <div class="metric-val" id="met-model">—</div>
-          </div>
         </div>
       </div>
+
+    </div>
+  </div>
 </div>
 
 <!-- Toast -->
@@ -995,7 +851,7 @@ footer {
      - API health check on load
 ═══════════════════════════════════════════════════════════════════════════ */
 
-const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:8000' : window.location.origin;
+const API_BASE = 'http://localhost:8000';
 
 // ── RANGE SLIDER LIVE DISPLAY ───────────────────────────────────────────────
 const lpiSlider   = document.getElementById('loan_percent_income');
@@ -1103,6 +959,7 @@ function showToast(msg, duration = 5000) {
 }
 
 // ── DECISION RENDER ──────────────────────────────────────────────────────────
+
 const RISK_CLASS_MAP = {
   'Very Low Risk':  'very-low',
   'Low Risk':       'low',
@@ -1112,19 +969,12 @@ const RISK_CLASS_MAP = {
 };
 
 function renderDecision(result) {
-  const banner      = document.getElementById('decision-banner');
-  const gaugeSec    = document.getElementById('gauge-section');
-  const metricsSec  = document.getElementById('metrics-grid');
-  const gaugeFill   = document.getElementById('gauge-fill');
-  const gaugePct    = document.getElementById('gauge-pct');
-  const metRisk     = document.getElementById('met-risk');
-  const metLatency  = document.getElementById('met-latency');
-  const metThresh   = document.getElementById('met-threshold');
-  const metModel    = document.getElementById('met-model');
+  const banner     = document.getElementById('decision-banner');
+  const metricsSec = document.getElementById('metrics-grid');
+  const metRisk    = document.getElementById('met-risk');
+  const metLatency = document.getElementById('met-latency');
 
-  const isApproved  = result.decision === 'APPROVED';
-  const prob        = result.probability;
-  const pct         = Math.round(prob * 100);
+  const isApproved = result.decision === 'APPROVED';
 
   // Banner
   banner.innerHTML = `
@@ -1132,29 +982,14 @@ function renderDecision(result) {
     <div class="decision-label ${isApproved ? 'approved' : 'rejected'}">
       ${result.decision}
     </div>
-    <div class="decision-sub">
-      P(Default) = ${prob.toFixed(4)} · Threshold = ${result.threshold_used}
-    </div>
   `;
   banner.className = `decision-banner ${isApproved ? 'approved' : 'rejected'}`;
-
-  // Gauge
-  gaugeSec.style.display = 'block';
-  gaugePct.textContent = `${pct}%`;
-  setTimeout(() => {
-    gaugeFill.style.width = `${pct}%`;
-    gaugeFill.style.background = pct < 30
-      ? 'var(--green)'
-      : pct < 50 ? '#eab308' : 'var(--red)';
-  }, 100);
 
   // Metrics
   metricsSec.style.display = 'grid';
   const riskClass = RISK_CLASS_MAP[result.risk_band] || 'moderate';
-  metRisk.innerHTML    = `<span class="risk-badge ${riskClass}">${result.risk_band}</span>`;
+  metRisk.innerHTML = `<span class="risk-badge ${riskClass}">${result.risk_band}</span>`;
   metLatency.textContent = `${result.latency_ms} ms`;
-  metThresh.textContent  = result.threshold_used;
-  metModel.textContent   = result.model_version.split('_')[0];
 }
 
 // ── SUBMIT HANDLER ────────────────────────────────────────────────────────────
@@ -1211,38 +1046,19 @@ form.addEventListener('submit', async (e) => {
 // ── API HEALTH CHECK ON LOAD ──────────────────────────────────────────────────
 async function checkApiHealth() {
   const statusPill = document.getElementById('api-status');
-  const apiConn    = document.getElementById('api-conn');
-  const apiRoc     = document.getElementById('api-roc');
-  const apiFeatures= document.getElementById('api-features');
-  const apiUptime  = document.getElementById('api-uptime');
-  const endpointEl = document.getElementById('endpoint-url');
-
-  endpointEl.textContent = `${API_BASE.replace('http://','')}/predict`;
-
   try {
-    const res = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(4000) });
+    const res = await fetch(`${API_BASE}/`, { signal: AbortSignal.timeout(4000) });
     if (res.ok) {
-      const data = await res.json();
       statusPill.textContent = 'Model Live';
-      statusPill.style.setProperty('--dot', 'var(--green)');
-
-      apiConn.textContent     = 'Connected';
-      apiConn.className       = 'api-val ok';
-      apiRoc.textContent      = data.roc_auc?.toFixed(4) ?? '—';
-      apiFeatures.textContent = `${data.features} columns`;
-      apiUptime.textContent   = `${Math.round(data.uptime_s)}s`;
     } else {
       throw new Error(`HTTP ${res.status}`);
     }
   } catch {
-    statusPill.textContent  = 'API Offline';
-    apiConn.textContent     = 'Disconnected';
-    apiConn.className       = 'api-val err';
+    statusPill.textContent = 'API Offline';
   }
 }
 
 checkApiHealth();
-// Re-check every 30s
 setInterval(checkApiHealth, 30000);
 </script>
 </body>
